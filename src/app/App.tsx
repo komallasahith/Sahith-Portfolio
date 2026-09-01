@@ -13,7 +13,7 @@ import Projects from './components/Projects';
 import Certificates from './components/Certificates';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
-import BBot from './components/BBot';
+import BBot from './components/Bbot';
 import { setLenisInstance } from './utils/lenis';
 
 gsap.registerPlugin(ScrollTrigger);
