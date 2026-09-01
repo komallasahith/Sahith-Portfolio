@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, Github, Linkedin, Instagram } from 'lucide-react';
+import { Mail, Github, Linkedin, Instagram, FileText } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,15 +14,15 @@ export default function Contact() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         headingRef.current,
-        { y: 60, opacity: 0 },
+        { y: 50, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
+            start: 'top 75%',
             toggleActions: 'play none none reverse',
           },
         }
@@ -32,16 +32,16 @@ export default function Contact() {
       if (links) {
         gsap.fromTo(
           links,
-          { y: 30, opacity: 0 },
+          { y: 25, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.1,
+            duration: 0.5,
+            stagger: 0.08,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: linksRef.current,
-              start: 'top 80%',
+              start: 'top 85%',
               toggleActions: 'play none none reverse',
             },
           }
@@ -55,13 +55,14 @@ export default function Contact() {
   return (
     <footer
       ref={sectionRef}
-      className="relative w-full py-20 md:py-32 px-6 md:px-12"
+      id="contact"
+      className="relative w-full py-16 md:py-24 px-6 md:px-12 scroll-mt-0"
       style={{ background: '#f5f5f0' }}
     >
       <div className="max-w-7xl mx-auto">
-        <div ref={headingRef} className="mb-16">
+        <div ref={headingRef} className="mb-14">
           <h2
-            className="mb-6"
+            className="mb-5"
             style={{
               fontFamily: "'Manrope', sans-serif",
               fontSize: 'clamp(2.5rem, 6vw, 5rem)',
@@ -70,7 +71,7 @@ export default function Contact() {
               color: '#1a1a1a',
             }}
           >
-            Let's Talk.
+            Let's Talk
           </h2>
           <p
             style={{
@@ -80,7 +81,7 @@ export default function Contact() {
               maxWidth: '600px',
             }}
           >
-            Feel free to reach out for collaborations, hackathons, projects, or tech discussions. I’m always open to learning and building new things.
+            I’m open to software development internships, full-stack and AI roles, collaborations, and opportunities to build impactful software.
           </p>
         </div>
 
@@ -164,7 +165,25 @@ export default function Contact() {
             </span>
           </a>
 
-
+          <a
+            href="/resume.pdf"
+            download="Sahith_Komalla_Resume.pdf"
+            className="contact-link group flex items-center gap-4 py-4 border-b border-black/10 transition-colors hover:border-black/30"
+            style={{ textDecoration: 'none' }}
+            title="Download Resume (PDF)"
+          >
+            <FileText size={24} style={{ color: '#1a1a1a' }} />
+            <span
+              style={{
+                fontFamily: "'Manrope', sans-serif",
+                fontSize: 'clamp(1.25rem, 2.5vw, 2rem)',
+                fontWeight: 600,
+                color: '#1a1a1a',
+              }}
+            >
+              Download Resume (PDF)
+            </span>
+          </a>
         </div>
 
         {/* Footer */}
@@ -173,12 +192,14 @@ export default function Contact() {
           style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: '0.85rem',
-            color: '#888',
+            color: '#777777',
           }}
         >
-          <p>&copy; 2026 Sahith. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Sahith Komalla. All rights reserved.</p>
+          <p>Designed &amp; Developed with modern WebGL &amp; React</p>
         </div>
       </div>
     </footer>
   );
 }
+

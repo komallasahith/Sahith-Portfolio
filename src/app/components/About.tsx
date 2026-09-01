@@ -14,16 +14,16 @@ export default function About() {
       // Image slide in from left
       gsap.fromTo(
         imageRef.current,
-        { x: -100, opacity: 0 },
+        { x: -30, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 0.45,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
+            start: 'top 88%',
+            toggleActions: 'play none none none',
           },
         }
       );
@@ -31,16 +31,16 @@ export default function About() {
       // Content slide in from right
       gsap.fromTo(
         contentRef.current,
-        { x: 100, opacity: 0 },
+        { x: 30, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 0.45,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
+            start: 'top 88%',
+            toggleActions: 'play none none none',
           },
         }
       );
@@ -52,17 +52,22 @@ export default function About() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-20 md:py-32 px-6 md:px-12"
+      id="about"
+      className="relative w-full py-16 md:py-24 px-6 md:px-12 scroll-mt-0"
       style={{ background: '#e8e8dd' }}
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* Image */}
-        <div ref={imageRef} className="relative">
-          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
+        <div ref={imageRef} className="relative flex justify-center lg:justify-start">
+          <div className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border border-black/10">
             <img
               src="/certificates/sahith-p.jpeg"
-              alt="Sahith"
-              className="w-full h-full object-cover"
+              alt="Sahith Komalla - Software Developer"
+              loading="lazy"
+              decoding="async"
+              width={420}
+              height={525}
+              className="w-full h-full object-cover object-top"
             />
           </div>
         </div>
@@ -92,14 +97,17 @@ export default function About() {
             }}
           >
             <p>
-              I am an AI & ML undergraduate with hands-on experience building full-stack and IoT projects using Python, React, and embedded systems. I have a strong foundation in data structures, machine learning, and database systems, maintaining a 9.05/10 CGPA.
+              I’m a Computer Science undergraduate specializing in Artificial Intelligence & Machine Learning (8.98 / 10 CGPA), with a strong interest in software development and building practical applications.
             </p>
             <p>
-              I am passionate about technology, problem-solving, and building practical applications that solve real-world problems. I am continuously seeking opportunities to apply my AI/ML skills to real-world software development.
+              I work primarily with Java, Python, C, React, JavaScript, SQL, and modern backend technologies. My projects span full-stack development, AI/ML, data analysis, IoT, and database systems — from financial risk analysis to IoT security systems and developer-focused platforms.
+            </p>
+            <p>
+              I enjoy learning by building, solving technical problems, and turning ideas into working products. I’m currently focused on strengthening my DSA and software engineering skills while building larger full-stack applications.
             </p>
           </div>
 
-          {/* Fun fact or quote */}
+          {/* Quote */}
           <div
             className="mt-8 pt-8 border-t border-black/10"
             style={{

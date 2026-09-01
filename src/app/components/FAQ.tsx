@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Plus, Minus } from 'lucide-react';
+import SpecularButton from './SpecularButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,60 +10,58 @@ const FAQS = [
   {
     question: 'What technologies do you work with?',
     answer:
-      'I mainly work with Python, Java, JavaScript, React, TypeScript, Arduino, PyTorch, TensorFlow, Pandas, Scikit-learn, SQL, and various AI/ML frameworks. I also have experience with cloud platforms and deployment tools.',
+      'I work primarily with Java, Python, JavaScript, C, SQL, React, Node.js, Express.js, Django, PostgreSQL, Supabase, Tailwind CSS, Pandas, NumPy, Scikit-learn, and Git.',
   },
 
   {
-    question: 'What projects have you built?',
+    question: 'What are you currently working on?',
     answer:
-      'I have built several projects including an IoT Smart Private Room system, Financial Stock Analysis & Prediction using ML algorithms, this Personal Portfolio Website, and I\'m currently working on an AI-powered Health Monitoring system. Each project demonstrates different aspects of my skills in AI/ML, IoT, data science, and full-stack development.',
-  },
-
-  {
-    question: 'Can you tell me about your IoT project?',
-    answer:
-      'My IoT Smart Private Room project uses Arduino sensors and MQTT messaging to create an intelligent automation system. It controls lighting, temperature, occupancy detection, and air quality monitoring with real-time data and a secure remote dashboard for live updates and alerts.',
+      'I’m currently building a full-stack coding practice platform that allows students to browse programming problems, write and submit code, and receive automated evaluation. I’m also continuing to strengthen my DSA, backend development, and database skills.',
   },
 
   {
     question: 'What is your financial analysis project about?',
     answer:
-      'The Financial Stock Analysis & Prediction project uses Python and machine learning algorithms including LSTM neural networks to analyze stock market data. It implements technical indicators analysis, price prediction models, and risk assessment tools for data-driven investment insights.',
+      'I built a financial market analysis platform using Python and React to analyze historical market data, calculate market indicators, detect significant shocks, and study relationships between different financial assets.',
   },
 
   {
-    question: 'Are you interested in AI/ML development?',
+    question: 'What is your Smart Security Private Room project?',
     answer:
-      'Yes, I am highly interested in Artificial Intelligence and Machine Learning development. I have worked on computer vision, NLP, predictive modeling, and currently exploring health tech AI applications.',
+      'My Smart Security Private Room project uses a NodeMCU ESP8266 with PIR, IR, and MC-38 magnetic sensors to detect unauthorized entry. The system combines multiple sensors for intrusion detection and provides a monitoring and alert mechanism.',
+  },
+
+  {
+    question: 'What projects have you built?',
+    answer:
+      'I have built 5 practical applications including the College Coding Practice Platform, GestureMeme (real-time vision meme engine), SmartRecovery (Razorpay AI payment degradation & recovery agent), Financial Market Shock Analysis & Risk Propagation platform, and Smart Security Private Room IoT system.',
   },
 
   {
     question: 'Do you participate in hackathons?',
     answer:
-      'Yes, I participated in Smart India Hackathon and 24-hour hackathon events where I worked on innovative team projects, combining my skills in AI/ML, IoT, and software development.',
+      'Yes, I have participated in hackathons including the Smart India Hackathon and a 24-hour hackathon, collaborating with teams to build software solutions and practical prototypes.',
   },
 
   {
-    question: 'What areas are you currently learning?',
+    question: 'Are you open to internships and collaborations?',
     answer:
-      'Currently, I am improving my skills in advanced AI/ML techniques, edge computing, health technology, financial modeling, and modern full-stack web development frameworks.',
+      'Yes, I am actively seeking software development internships, hackathons, and open-source or product collaboration opportunities where I can contribute and build impactful software.',
   },
-
   {
-    question: 'Can you work on team projects?',
+    question: "What's your educational background?",
     answer:
-      'Yes, I enjoy collaborating with teams, sharing ideas, and building projects together in fast-paced environments. I have experience working in cross-functional teams during hackathons and internships.',
+      "I am currently pursuing a Bachelor of Technology in Computer Science and Engineering (Artificial Intelligence and Machine Learning) at Vidya Jyothi Institute of Technology, Hyderabad (2024 – 2028, CGPA: 8.98 / 10).",
   },
-
   {
-    question: 'What is your upcoming project?',
+    question: "How can I get in touch with you?",
     answer:
-      'My upcoming project is an AI-powered Health Monitoring system that combines wearable technology with machine learning models for real-time health tracking, anomaly detection, and personalized health insights. Expected completion in Q2 2026.',
+      "You can reach me directly via email at komallasahith@gmail.com, connect on LinkedIn, or check out my repositories on GitHub. I'm always open to discussing tech, projects, and new opportunities!",
   },
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -72,37 +71,40 @@ export default function FAQ() {
       // Heading animation
       gsap.fromTo(
         headingRef.current,
-        { y: 60, opacity: 0 },
+        { y: 20, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 0.4,
+          ease: 'power2.out',
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
+            trigger: headingRef.current,
+            start: 'top 92%',
+            toggleActions: 'play none none none',
           },
         }
       );
 
-      // Stagger FAQ items
-      gsap.fromTo(
-        itemsRef.current,
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 60%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
+      // Fast, snappy FAQ items stagger (Instant response on scroll)
+      const validItems = itemsRef.current.filter(Boolean);
+      if (validItems.length > 0) {
+        gsap.fromTo(
+          validItems,
+          { y: 15, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.35,
+            stagger: 0.03,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: validItems[0],
+              start: 'top 92%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -115,12 +117,13 @@ export default function FAQ() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-20 md:py-32 px-6 md:px-12"
-      style={{ background: '#e8e8dd' }}
+      id="faq"
+      className="relative w-full py-16 md:py-24 px-6 md:px-12 scroll-mt-0"
+      style={{ background: '#f5f5f0' }}
     >
       <div className="max-w-4xl mx-auto">
         {/* Heading */}
-        <div ref={headingRef} className="mb-16 text-center">
+        <div ref={headingRef} className="mb-16 md:mb-20 text-center">
           <p
             className="mb-4"
             style={{
@@ -131,7 +134,7 @@ export default function FAQ() {
               textTransform: 'uppercase',
             }}
           >
-            Got questions?
+            Got Questions?
           </p>
           <h2
             style={{
@@ -154,13 +157,16 @@ export default function FAQ() {
               ref={el => {
                 itemsRef.current[index] = el;
               }}
-              className="bg-white rounded-xl overflow-hidden"
+              className="bg-white rounded-xl overflow-hidden shadow-sm"
               style={{ border: '1px solid rgba(0,0,0,0.06)' }}
             >
-              {/* Question */}
+              {/* Question Button */}
               <button
+                type="button"
                 onClick={() => handleToggle(index)}
-                className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] transition-colors"
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
+                className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] transition-colors cursor-pointer"
               >
                 <span
                   style={{
@@ -181,8 +187,11 @@ export default function FAQ() {
                 </div>
               </button>
 
-              {/* Answer */}
+              {/* Answer Content */}
               <div
+                id={`faq-answer-${index}`}
+                role="region"
+                aria-labelledby={`faq-question-${index}`}
                 className="overflow-hidden transition-all duration-300 ease-in-out"
                 style={{
                   maxHeight: openIndex === index ? '500px' : '0',
@@ -192,7 +201,7 @@ export default function FAQ() {
                   className="px-6 pb-5 pt-2"
                   style={{
                     fontFamily: "'Inter', sans-serif",
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                     lineHeight: 1.7,
                     color: '#4a4a4a',
                   }}
@@ -216,18 +225,27 @@ export default function FAQ() {
           >
             Still have questions?
           </p>
-          <a
-            href="#contact"
-            className="inline-block px-8 py-4 bg-black text-white rounded-full hover:bg-black/80 transition-all hover:scale-105"
-            style={{
-              fontFamily: "'Manrope', sans-serif",
-              fontSize: '1rem',
-              fontWeight: 600,
-              textDecoration: 'none',
-            }}
+          <SpecularButton
+            size="lg"
+            radius={9999}
+            tint="#0d0e12"
+            tintOpacity={1}
+            blur={0}
+            textColor="#ffffff"
+            lineColor="#ffffff"
+            baseColor="#505050"
+            intensity={1.2}
+            shineSize={12}
+            shineFade={40}
+            thickness={1.2}
+            speed={0.35}
+            followMouse
+            proximity={280}
+            autoAnimate={false}
+            onClick={() => scrollToSection('#contact', -80)}
           >
-            Get in Touch
-          </a>
+            <span>Get in Touch</span>
+          </SpecularButton>
         </div>
       </div>
     </section>

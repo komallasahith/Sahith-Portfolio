@@ -9,62 +9,57 @@ const TIMELINE = [
   {
     year: '2024 – 2028',
     type: 'education',
-    title: 'B.Tech, Computer Science and Engineering (Artificial Intelligence & Machine Learning)',
+    title: 'B.Tech — Computer Science & Engineering (Artificial Intelligence & Machine Learning)',
     organization: 'Vidya Jyothi Institute of Technology',
     description:
-      'Pursuing B.Tech with specialization in AI & ML. Focusing on data structures, machine learning, and database systems with a strong foundation in software engineering. Current CGPA: 9.05 / 10.',
-    skills: ['AI/ML', 'Python', 'React', 'Data Structures', 'DBMS'],
+      'Pursuing B.Tech with specialization in AI & ML. Focusing on software engineering, data structures, backend technologies, and database systems. CGPA: 8.98 / 10.',
+    skills: ['AI/ML', 'Java', 'Python', 'Data Structures', 'DBMS'],
   },
-
   {
     year: '2025',
     type: 'project',
-    title: 'IoT Based Smart System',
-    organization: 'Academic Project',
+    title: 'Smart Security Private Room',
+    organization: 'IoT Project',
     description:
-      'Developed an IoT-based project integrating sensors and automation concepts for real-time monitoring and control.',
-    skills: ['IoT', 'Sensors', 'Embedded Systems'],
+      'Built an IoT-based private room security system using NodeMCU ESP8266, PIR, IR, and MC-38 magnetic sensors to detect unauthorized entry and trigger alerts.',
+    skills: ['NodeMCU ESP8266', 'PIR Sensor', 'IR Sensor', 'MC-38', 'IoT'],
   },
-
   {
     year: '2025',
     type: 'project',
-    title: 'Hostel Allocation Management System',
-    organization: 'DBMS Project',
+    title: 'Financial Market Shock Analysis & Risk Propagation',
+    organization: 'Personal Project',
     description:
-      'Designed and developed a hostel allocation system with database integration, room allocation logic, and student management features.',
-    skills: ['DBMS', 'SQL', 'MySQL', 'System Design'],
+      'Developed a Python and React-based financial analysis platform to detect abnormal market movements and visualize how major market shocks propagate across financial assets.',
+    skills: ['Python', 'React', 'Pandas', 'NumPy', 'Data Analysis'],
   },
-
   {
     year: '2025',
     type: 'achievement',
-    title: 'Smart India Hackathon Participant',
-    organization: 'SIH',
+    title: 'Smart India Hackathon',
+    organization: 'Participant',
     description:
-      'Collaborated with a team to build innovative solutions and present ideas during the Smart India Hackathon.',
-    skills: ['Teamwork', 'Problem Solving', 'Innovation'],
+      'Collaborated with a team to analyze problem statements and develop prototype software solutions during the hackathon.',
+    skills: ['Teamwork', 'Problem Solving', 'Prototyping'],
   },
-
   {
     year: '2025',
     type: 'achievement',
     title: '24-Hour Hackathon',
-    organization: 'Hackathon Event',
+    organization: 'Participant',
     description:
-      'Worked in a fast-paced development environment to design and build a project within 24 hours.',
-    skills: ['Rapid Development', 'Collaboration', 'Creativity'],
+      'Participated in a fast-paced 24-hour hackathon, collaborating on rapid development and project implementation.',
+    skills: ['Rapid Development', 'Collaboration', 'Problem Solving'],
   },
-
   {
-    year: '2025',
-    type: 'project',
-    title: 'RTP Financial Analysis System',
-    organization: 'Personal Project',
+    year: '29 Aug 2026 – 11 Sep 2026',
+    type: 'experience',
+    title: 'Web Development Intern',
+    organization: 'InAmigos Foundation',
     description:
-      'Created a financial analysis project focused on analyzing and visualizing financial trends and reports.',
-    skills: ['Python', 'Data Analysis', 'Visualization'],
-  }
+      'Completed Web Development internship contributing to web applications, user interface development, and responsive frontend architecture.',
+    skills: ['Web Development', 'React', 'JavaScript', 'HTML/CSS', 'Frontend'],
+  },
 ];
 
 const getIcon = (type: string) => {
@@ -89,16 +84,16 @@ export default function Experience() {
       // Heading animation
       gsap.fromTo(
         headingRef.current,
-        { y: 60, opacity: 0 },
+        { y: 20, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 0.4,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
           },
         }
       );
@@ -109,31 +104,31 @@ export default function Experience() {
         { scaleY: 0, transformOrigin: 'top' },
         {
           scaleY: 1,
-          duration: 1.5,
+          duration: 0.6,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: lineRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
           },
         }
       );
 
-      // Stagger timeline items
+      // Stagger timeline items (Fast and snappy)
       itemsRef.current.forEach((item, index) => {
         if (item) {
           gsap.fromTo(
             item,
-            { x: index % 2 === 0 ? -60 : 60, opacity: 0 },
+            { x: index % 2 === 0 ? -20 : 20, opacity: 0 },
             {
               x: 0,
               opacity: 1,
-              duration: 0.8,
-              ease: 'power3.out',
+              duration: 0.4,
+              ease: 'power2.out',
               scrollTrigger: {
                 trigger: item,
-                start: 'top 80%',
-                toggleActions: 'play none none reverse',
+                start: 'top 92%',
+                toggleActions: 'play none none none',
               },
             }
           );
@@ -147,12 +142,13 @@ export default function Experience() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-20 md:py-32 px-6 md:px-12"
+      id="experience"
+      className="relative w-full pt-16 md:pt-20 pb-20 md:pb-32 px-6 md:px-12 scroll-mt-0"
       style={{ background: '#f5f5f0' }}
     >
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
-        <div ref={headingRef} className="mb-20 text-center">
+        <div ref={headingRef} className="mb-14 md:mb-18 text-center">
           <p
             className="mb-4"
             style={{
@@ -174,21 +170,27 @@ export default function Experience() {
               color: '#1a1a1a',
             }}
           >
-            Experience & Education
+            Education & Journey
           </h2>
         </div>
 
         {/* Timeline */}
         <div className="relative">
-          {/* Center Line */}
+          {/* Desktop Center Line */}
           <div
             ref={lineRef}
             className="absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 hidden md:block"
             style={{ background: 'linear-gradient(to bottom, #1a1a1a 0%, #d0d0c0 100%)' }}
           />
 
+          {/* Mobile Left Timeline Line */}
+          <div
+            className="absolute left-4 top-2 bottom-2 w-0.5 md:hidden"
+            style={{ background: 'linear-gradient(to bottom, #1a1a1a 0%, #d0d0c0 100%)' }}
+          />
+
           {/* Timeline Items */}
-          <div className="space-y-12">
+          <div className="space-y-10 md:space-y-12">
             {TIMELINE.map((item, index) => {
               const Icon = getIcon(item.type);
               const isEven = index % 2 === 0;
@@ -199,8 +201,13 @@ export default function Experience() {
                   ref={el => {
                     itemsRef.current[index] = el;
                   }}
-                  className="relative"
+                  className="relative pl-10 md:pl-0"
                 >
+                  {/* Mobile Node Dot */}
+                  <div
+                    className="absolute left-2.5 top-6 -translate-x-1/2 w-4 h-4 rounded-full bg-neutral-900 border-2 border-white flex md:hidden items-center justify-center shadow-sm"
+                  />
+
                   <div
                     className={`md:w-[calc(50%-3rem)] ${
                       isEven ? 'md:ml-0 md:mr-auto md:text-right' : 'md:ml-auto md:mr-0'
@@ -208,31 +215,27 @@ export default function Experience() {
                   >
                     {/* Card */}
                     <div
-                      className="bg-white p-6 rounded-xl"
+                      className="bg-white p-5 sm:p-6 rounded-2xl"
                       style={{ border: '1px solid rgba(0,0,0,0.06)', boxShadow: '0 4px 20px rgba(0,0,0,0.04)' }}
                     >
-                      {/* Year Badge */}
-                      <div
-                        className={`inline-block px-4 py-1.5 rounded-full mb-4 ${
-                          isEven ? 'md:float-right md:ml-4' : 'md:float-left md:mr-4'
-                        }`}
-                        style={{
-                          background: '#1a1a1a',
-                          color: '#ffffff',
-                          fontFamily: "'Inter', sans-serif",
-                          fontSize: '0.75rem',
-                          fontWeight: 600,
-                          letterSpacing: '0.05em',
-                        }}
-                      >
-                        {item.year}
+                      {/* Year Badge Header */}
+                      <div className={`flex items-center gap-2 mb-3 ${isEven ? 'md:justify-end' : 'justify-start'}`}>
+                        <span
+                          className="px-3.5 py-1 rounded-full text-white text-[11.5px] font-semibold tracking-wide"
+                          style={{
+                            background: '#1a1a1a',
+                            fontFamily: "'Inter', sans-serif",
+                          }}
+                        >
+                          {item.year}
+                        </span>
                       </div>
 
                       <h3
-                        className="mb-2"
+                        className="mb-1.5 leading-snug"
                         style={{
                           fontFamily: "'Manrope', sans-serif",
-                          fontSize: 'clamp(1.25rem, 2vw, 1.5rem)',
+                          fontSize: 'clamp(1.15rem, 1.8vw, 1.38rem)',
                           fontWeight: 700,
                           color: '#1a1a1a',
                         }}
@@ -244,7 +247,7 @@ export default function Experience() {
                         className="mb-3"
                         style={{
                           fontFamily: "'Inter', sans-serif",
-                          fontSize: '0.9rem',
+                          fontSize: '0.88rem',
                           fontWeight: 600,
                           color: '#6b6b6b',
                         }}
@@ -256,7 +259,7 @@ export default function Experience() {
                         className="mb-4"
                         style={{
                           fontFamily: "'Inter', sans-serif",
-                          fontSize: '0.95rem',
+                          fontSize: '0.92rem',
                           lineHeight: 1.6,
                           color: '#4a4a4a',
                         }}
@@ -265,7 +268,7 @@ export default function Experience() {
                       </p>
 
                       {/* Skills */}
-                      <div className="flex flex-wrap gap-2">
+                      <div className={`flex flex-wrap gap-2 ${isEven ? 'md:justify-end' : 'justify-start'}`}>
                         {item.skills.map((skill, i) => (
                           <span
                             key={i}
@@ -274,8 +277,9 @@ export default function Experience() {
                               fontSize: '0.75rem',
                               color: '#1a1a1a',
                               background: '#f5f5f0',
-                              padding: '0.25rem 0.75rem',
-                              borderRadius: '4px',
+                              padding: '0.25rem 0.65rem',
+                              borderRadius: '6px',
+                              fontWeight: 500,
                             }}
                           >
                             {skill}
@@ -285,9 +289,9 @@ export default function Experience() {
                     </div>
                   </div>
 
-                  {/* Icon on timeline */}
+                  {/* Icon on desktop timeline */}
                   <div
-                    className="absolute left-1/2 top-8 -translate-x-1/2 w-12 h-12 bg-white rounded-full hidden md:flex items-center justify-center"
+                    className="absolute left-1/2 top-8 -translate-x-1/2 w-12 h-12 bg-white rounded-full hidden md:flex items-center justify-center shadow-sm"
                     style={{ border: '2px solid #1a1a1a' }}
                   >
                     <Icon size={20} color="#1a1a1a" />

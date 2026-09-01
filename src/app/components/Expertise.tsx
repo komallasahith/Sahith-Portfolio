@@ -1,31 +1,77 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import LogoLoop, { LogoItem } from './LogoLoop';
+import {
+  SiReact,
+  SiJavascript,
+  SiTailwindcss,
+  SiPython,
+  SiDjango,
+  SiPostgresql,
+  SiGit,
+  SiGithub,
+  SiFigma,
+  SiSupabase,
+  SiC,
+  SiNodedotjs,
+  SiExpress,
+  SiPandas,
+  SiNumpy,
+  SiScikitlearn,
+  SiHtml5,
+} from 'react-icons/si';
+import { FaJava, FaCss3Alt } from 'react-icons/fa6';
+import { VscCode } from 'react-icons/vsc';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const techLogos: LogoItem[] = [
+  { node: <FaJava />, title: "Java", href: "https://www.java.com" },
+  { node: <SiPython />, title: "Python", href: "https://www.python.org" },
+  { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org" },
+  { node: <SiC />, title: "C", href: "https://en.cppreference.com/w/c" },
+  { node: <SiReact />, title: "React", href: "https://react.dev" },
+  { node: <SiNodedotjs />, title: "Node.js", href: "https://nodejs.org" },
+  { node: <SiExpress />, title: "Express.js", href: "https://expressjs.com" },
+  { node: <SiDjango />, title: "Django", href: "https://www.djangoproject.com" },
+  { node: <SiPostgresql />, title: "PostgreSQL", href: "https://www.postgresql.org" },
+  { node: <SiSupabase />, title: "Supabase", href: "https://supabase.com" },
+  { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+  { node: <SiHtml5 />, title: "HTML5", href: "https://developer.mozilla.org" },
+  { node: <FaCss3Alt />, title: "CSS3", href: "https://developer.mozilla.org" },
+  { node: <SiPandas />, title: "Pandas", href: "https://pandas.pydata.org" },
+  { node: <SiNumpy />, title: "NumPy", href: "https://numpy.org" },
+  { node: <SiScikitlearn />, title: "Scikit-learn", href: "https://scikit-learn.org" },
+  { node: <SiGit />, title: "Git", href: "https://git-scm.com" },
+  { node: <SiGithub />, title: "GitHub", href: "https://github.com" },
+  { node: <VscCode />, title: "VS Code", href: "https://code.visualstudio.com" },
+  { node: <SiFigma />, title: "Figma", href: "https://www.figma.com" },
+];
+
 const EXPERTISE_AREAS = [
-  'Full Stack Development',
-  'Frontend Development',
+  'Full-Stack Development',
   'Backend Development',
   'AI & Machine Learning',
-  'UI/UX Design',
-  'Database Management'
+  'Data Analysis',
+  'Database Systems',
+  'IoT & Embedded Systems',
 ];
 
 const TECH_STACK = [
-  'Python',
-  'C',
   'Java',
+  'Python',
+  'C Language',
   'JavaScript',
-  'SQL',
-  'HTML',
-  'CSS',
-  'Django',
+  'SQL & PostgreSQL',
   'React',
-  'VS Code',
-  'Figma',
-  'Git & GitHub'
+  'Node.js & Express.js',
+  'Django & Supabase',
+  'HTML & Tailwind CSS',
+  'Pandas & NumPy',
+  'Scikit-learn & ML',
+  'Git & GitHub',
+  'VS Code & Figma',
 ];
 
 const COURSEWORK = [
@@ -45,64 +91,64 @@ export default function Expertise() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Stagger in expertise cards
+      // Fast stagger in expertise cards (Instant loading)
       const expertiseItems = leftRef.current?.querySelectorAll('.expertise-item');
       if (expertiseItems) {
         gsap.fromTo(
           expertiseItems,
-          { y: 50, opacity: 0 },
+          { y: 15, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.1,
+            duration: 0.35,
+            stagger: 0.025,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: leftRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none reverse',
+              start: 'top 92%',
+              toggleActions: 'play none none none',
             },
           }
         );
       }
 
-      // Stagger in tech stack items
+      // Fast stagger in tech stack items (Instant loading)
       const techItems = rightRef.current?.querySelectorAll('.tech-item');
       if (techItems) {
         gsap.fromTo(
           techItems,
-          { x: 30, opacity: 0 },
+          { y: 15, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
-            duration: 0.5,
-            stagger: 0.05,
+            duration: 0.35,
+            stagger: 0.02,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: rightRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none reverse',
+              start: 'top 92%',
+              toggleActions: 'play none none none',
             },
           }
         );
       }
 
-      // Stagger in coursework items
+      // Fast stagger in coursework items (Instant loading)
       const courseworkItems = courseworkRef.current?.querySelectorAll('.coursework-item');
       if (courseworkItems) {
         gsap.fromTo(
           courseworkItems,
-          { x: 30, opacity: 0 },
+          { y: 15, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
-            duration: 0.5,
-            stagger: 0.05,
+            duration: 0.35,
+            stagger: 0.025,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: courseworkRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none reverse',
+              start: 'top 92%',
+              toggleActions: 'play none none none',
             },
           }
         );
@@ -115,56 +161,55 @@ export default function Expertise() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-20 md:py-32 px-6 md:px-12"
+      id="expertise"
+      className="relative w-full pt-16 md:pt-24 pb-12 md:pb-16 px-6 md:px-12 scroll-mt-0"
       style={{ background: '#f5f5f0' }}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 lg:gap-12">
-          {/* Left: My Expertises */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
+          {/* Left: My Expertise */}
           <div ref={leftRef}>
             <h2
-              className="mb-8"
+              className="mb-4 whitespace-nowrap"
               style={{
                 fontFamily: "'Manrope', sans-serif",
-                fontSize: 'clamp(2rem, 4vw, 3rem)',
+                fontSize: 'clamp(1.6rem, 2.3vw, 2.3rem)',
                 fontWeight: 700,
                 color: '#1a1a1a',
+                letterSpacing: '-0.02em',
               }}
             >
-              my expertises.
+              My Expertise
             </h2>
 
             <p
-              className="mb-12"
+              className="mb-6 md:mb-8 text-sm sm:text-[15px] leading-relaxed text-neutral-600 font-normal"
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: '1rem',
-                lineHeight: 1.7,
-                color: '#4a4a4a',
-                maxWidth: '500px',
+                maxWidth: '420px',
               }}
             >
-              I focus on all things AI/ML related. With each of my services, my goal is to deliver an impactful and intelligent solution for everyone.
+              Core engineering domains where I design and build practical, data-driven, and scalable software solutions.
             </p>
 
             <div className="space-y-3">
               {EXPERTISE_AREAS.map((area, i) => (
                 <div
                   key={i}
-                  className="expertise-item cursor-pointer transition-all duration-300"
+                  className="expertise-item cursor-pointer transition-all duration-200"
                   style={{
                     fontFamily: "'Manrope', sans-serif",
-                    fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
+                    fontSize: 'clamp(1.22rem, 1.65vw, 1.55rem)',
                     fontWeight: 700,
-                    color: '#b8b8a8',
-                    lineHeight: 1.2,
+                    color: '#76766a',
+                    lineHeight: 1.3,
                   }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLDivElement).style.color = '#1a1a1a';
                     (e.currentTarget as HTMLDivElement).style.fontWeight = '800';
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.color = '#b8b8a8';
+                    (e.currentTarget as HTMLDivElement).style.color = '#76766a';
                     (e.currentTarget as HTMLDivElement).style.fontWeight = '700';
                   }}
                 >
@@ -174,51 +219,49 @@ export default function Expertise() {
             </div>
           </div>
 
-          {/* Center: My Digital Toolbox */}
+          {/* Center: Digital Toolbox */}
           <div ref={rightRef}>
             <h2
-              className="mb-8"
+              className="mb-4 whitespace-nowrap"
               style={{
                 fontFamily: "'Manrope', sans-serif",
-                fontSize: 'clamp(2rem, 4vw, 3rem)',
+                fontSize: 'clamp(1.6rem, 2.3vw, 2.3rem)',
                 fontWeight: 700,
                 color: '#1a1a1a',
+                letterSpacing: '-0.02em',
               }}
             >
-              my digital tool box.
+              Digital Toolbox
             </h2>
 
             <p
-              className="mb-12"
+              className="mb-6 md:mb-8 text-sm sm:text-[15px] leading-relaxed text-neutral-600 font-normal"
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: '1rem',
-                lineHeight: 1.7,
-                color: '#4a4a4a',
-                maxWidth: '500px',
+                maxWidth: '420px',
               }}
             >
-              These are my go to tech stack to make any projects happen. I am always eager of learning more about my current stack and new technologies that could expand my horizons.
+              This is my go-to tech stack for building reliable, modern software. I am always eager to deepen my knowledge and master new technologies.
             </p>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {TECH_STACK.map((tech, i) => (
                 <div
                   key={i}
-                  className="tech-item cursor-pointer transition-all duration-300"
+                  className="tech-item cursor-pointer transition-all duration-200"
                   style={{
                     fontFamily: "'Manrope', sans-serif",
-                    fontSize: 'clamp(1.25rem, 2.5vw, 2rem)',
+                    fontSize: 'clamp(1.08rem, 1.4vw, 1.32rem)',
                     fontWeight: 600,
-                    color: '#b8b8a8',
-                    lineHeight: 1.3,
+                    color: '#76766a',
+                    lineHeight: 1.32,
                   }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLDivElement).style.color = '#1a1a1a';
                     (e.currentTarget as HTMLDivElement).style.fontWeight = '700';
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.color = '#b8b8a8';
+                    (e.currentTarget as HTMLDivElement).style.color = '#76766a';
                     (e.currentTarget as HTMLDivElement).style.fontWeight = '600';
                   }}
                 >
@@ -231,48 +274,46 @@ export default function Expertise() {
           {/* Right: Relevant Coursework */}
           <div ref={courseworkRef}>
             <h2
-              className="mb-8"
+              className="mb-4 whitespace-nowrap"
               style={{
                 fontFamily: "'Manrope', sans-serif",
-                fontSize: 'clamp(2rem, 4vw, 3rem)',
+                fontSize: 'clamp(1.6rem, 2.3vw, 2.3rem)',
                 fontWeight: 700,
                 color: '#1a1a1a',
+                letterSpacing: '-0.02em',
               }}
             >
-              relevant coursework.
+              Relevant Coursework
             </h2>
 
             <p
-              className="mb-12"
+              className="mb-6 md:mb-8 text-sm sm:text-[15px] leading-relaxed text-neutral-600 font-normal"
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: '1rem',
-                lineHeight: 1.7,
-                color: '#4a4a4a',
-                maxWidth: '500px',
+                maxWidth: '420px',
               }}
             >
-              Academic coursework that provides the foundation for my engineering decisions, software design principles, and machine learning models.
+              Academic foundations that guide my software architecture decisions, algorithm designs, and machine learning models.
             </p>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {COURSEWORK.map((course, i) => (
                 <div
                   key={i}
-                  className="coursework-item cursor-pointer transition-all duration-300"
+                  className="coursework-item cursor-pointer transition-all duration-200"
                   style={{
                     fontFamily: "'Manrope', sans-serif",
-                    fontSize: 'clamp(1.25rem, 2.5vw, 2rem)',
+                    fontSize: 'clamp(1.08rem, 1.4vw, 1.32rem)',
                     fontWeight: 600,
-                    color: '#b8b8a8',
-                    lineHeight: 1.3,
+                    color: '#76766a',
+                    lineHeight: 1.32,
                   }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLDivElement).style.color = '#1a1a1a';
                     (e.currentTarget as HTMLDivElement).style.fontWeight = '700';
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.color = '#b8b8a8';
+                    (e.currentTarget as HTMLDivElement).style.color = '#76766a';
                     (e.currentTarget as HTMLDivElement).style.fontWeight = '600';
                   }}
                 >
@@ -280,6 +321,25 @@ export default function Expertise() {
                 </div>
               ))}
             </div>
+          </div>
+
+        </div>
+
+        {/* Logo Loop - Transition between Expertise and Education with top and bottom divider lines */}
+        <div className="mt-14 md:mt-18 py-6 md:py-8 border-t border-b border-black/10">
+          <div className="relative py-1 overflow-hidden text-[#1a1a1a]">
+            <LogoLoop
+              logos={techLogos}
+              speed={70}
+              direction="left"
+              logoHeight={44}
+              gap={52}
+              hoverSpeed={0}
+              scaleOnHover
+              fadeOut
+              fadeOutColor="#f5f5f0"
+              ariaLabel="Technologies and tools"
+            />
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,31 +13,42 @@ import Projects from './components/Projects';
 import Certificates from './components/Certificates';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
-import Bbot from './components/Bbot';
+import BBot from './components/BBot';
+import { setLenisInstance } from './utils/lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
+  const [isLoaded, setIsLoaded] = useState(true);
 
   useEffect(() => {
-    // Initialize Lenis smooth scroll
+    // Initialize Lenis buttery smooth scroll
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
       smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.8,
     });
 
     lenisRef.current = lenis;
+    setLenisInstance(lenis);
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    // Sync Lenis with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
 
-    requestAnimationFrame(raf);
+    const tickerCallback = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
+      gsap.ticker.remove(tickerCallback);
+      setLenisInstance(null);
       lenis.destroy();
     };
   }, []);
@@ -47,32 +58,19 @@ export default function App() {
       className="relative w-full overflow-x-hidden"
       style={{ fontFamily: "'Inter', sans-serif", background: '#f5f5f0' }}
     >
-      <Loader />
+      <Loader onComplete={() => setIsLoaded(true)} />
       <Navbar />
-      <Bbot />
+      <BBot />
 
-      <Hero />
-      <div id="about">
-        <About />
-      </div>
-      <div id="expertise">
-        <Expertise />
-      </div>
-      <div id="experience">
-        <Experience />
-      </div>
-      <div id="projects">
-        <Projects />
-      </div>
-      <div id="certificates">
-        <Certificates />
-      </div>
-      <div id="faq">
-        <FAQ />
-      </div>
-      <div id="contact">
-        <Contact />
-      </div>
+      <Hero isLoaded={isLoaded} />
+      <About />
+      <Expertise />
+      <Projects />
+      <Experience />
+      <Certificates />
+      <FAQ />
+      <Contact />
     </div>
   );
 }
+

@@ -2,15 +2,24 @@
 @import './tailwind.css';
 @import './theme.css';
 
-body {
-
+html.lenis, html.lenis body {
+  height: auto;
 }
 
-button,
-a,
-input,
-textarea,
-select {
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  cursor: default;
 }
 
 @keyframes certFloatRotate {
