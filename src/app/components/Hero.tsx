@@ -200,7 +200,7 @@ export default function Hero({ isLoaded = true }: HeroProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen w-full flex items-center justify-center px-6 md:px-12 overflow-hidden pt-20"
+      className="relative min-h-[100dvh] w-full flex items-center justify-center px-5 sm:px-8 md:px-12 overflow-hidden pt-24 sm:pt-28 pb-16 md:pb-24"
       style={{
         background: '#f5f5f0',
         perspective: '1000px',
@@ -383,14 +383,14 @@ export default function Hero({ isLoaded = true }: HeroProps) {
           </div>
 
           {/* Right Column - Interactive Chibi Robot Companion */}
-          <div ref={robotRef} className="lg:col-span-5 w-full flex items-center justify-center">
-            <ChibiRobot className="w-full max-w-[420px]" />
+          <div ref={robotRef} className="lg:col-span-5 w-full flex items-center justify-center mt-6 lg:mt-0">
+            <ChibiRobot className="w-full max-w-[260px] sm:max-w-[340px] lg:max-w-[420px]" />
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none">
+      {/* Scroll indicator - Desktop and Tablet only to prevent overlap with the robot on mobile */}
+      <div className="hidden md:flex absolute bottom-6 lg:bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 pointer-events-none">
         <div
           style={{
             fontFamily: "'Inter', sans-serif",

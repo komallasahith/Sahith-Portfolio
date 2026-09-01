@@ -836,9 +836,12 @@ export default function Projects() {
     const sticky = stickyRef.current;
     if (!section || !sticky) return;
 
-    applyTransforms(0);
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
+    // Desktop (>= 1024px): Pinned 3D card stack
+    mm.add('(min-width: 1024px)', () => {
+      applyTransforms(0);
+
       ScrollTrigger.create({
         trigger: section,
         start: 'top top',
@@ -850,9 +853,9 @@ export default function Projects() {
           applyTransforms(self.progress);
         },
       });
-    }, section);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [applyTransforms]);
 
   const currentProject = PROJECTS_DATA[activeIdx];
@@ -918,20 +921,18 @@ export default function Projects() {
         background: '#f5f5f0',
       }}
     >
-      {/* Pinned Showcase Viewport */}
+      {/* Desktop Pinned Showcase Viewport (>= 1024px) */}
       <div
         ref={stickyRef}
-        className="w-full h-screen flex items-center justify-center overflow-hidden px-6 md:px-12 lg:px-20"
+        className="hidden lg:flex w-full h-screen items-center justify-center overflow-hidden px-6 md:px-12 lg:px-20"
         style={{
           perspective: '1200px',
         }}
       >
-        <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center relative z-10">
+        <div className="max-w-7xl w-full mx-auto grid grid-cols-12 gap-14 items-center relative z-10">
           
-          {/* ========================================================================= */}
-          {/* LEFT SIDE: Normalized Typography & Clean Editorial Matter                 */}
-          {/* ========================================================================= */}
-          <div className="lg:col-span-5 flex flex-col justify-center items-start">
+          {/* LEFT SIDE: Normalized Typography & Editorial Matter */}
+          <div className="col-span-5 flex flex-col justify-center items-start">
             {/* Section Header & Step Counter */}
             <div className="flex items-center gap-2.5 mb-2.5">
               <span
@@ -964,7 +965,7 @@ export default function Projects() {
               {currentProject.title}
             </h3>
 
-            {/* Comprehensive Descriptive Matter */}
+            {/* Descriptive Matter */}
             <p
               key={`desc-${currentProject.id}`}
               className="mb-4 text-sm sm:text-[14.5px] leading-relaxed text-neutral-600 font-normal transition-all duration-300 animate-fadeIn max-w-[480px]"
@@ -973,7 +974,7 @@ export default function Projects() {
               {currentProject.description}
             </p>
 
-            {/* Key Technical Highlights Matter */}
+            {/* Key Technical Highlights */}
             <div
               key={`features-${currentProject.id}`}
               className="mb-5 space-y-2 w-full max-w-[460px] animate-fadeIn"
@@ -987,7 +988,7 @@ export default function Projects() {
               ))}
             </div>
 
-            {/* Tech Stack Pills Matter */}
+            {/* Tech Stack Pills */}
             <div
               key={`techs-${currentProject.id}`}
               className="flex flex-wrap gap-1.5 mb-6 max-w-[460px] animate-fadeIn"
@@ -1008,9 +1009,8 @@ export default function Projects() {
               )}
             </div>
 
-            {/* Minimal Round Action Buttons */}
+            {/* Action Buttons */}
             <div className="flex items-center gap-3">
-              {/* Details Info Button */}
               <button
                 type="button"
                 onClick={() => handleOpenDetails(currentProject)}
@@ -1026,7 +1026,6 @@ export default function Projects() {
                 <span>Case Study</span>
               </button>
 
-              {/* Code / External Link Button */}
               <a
                 href={currentProject.githubUrl}
                 target="_blank"
@@ -1045,7 +1044,6 @@ export default function Projects() {
                 <ExternalLink size={14} className="opacity-60 group-hover:opacity-100" />
               </a>
 
-              {/* Step indicator tag */}
               <div
                 className="ml-2 px-3 py-1.5 rounded-xl bg-black/5 text-xs font-semibold text-neutral-500"
                 style={{ fontFamily: "'Inter', sans-serif" }}
@@ -1055,10 +1053,8 @@ export default function Projects() {
             </div>
           </div>
 
-          {/* ========================================================================= */}
-          {/* RIGHT SIDE: Rich Solid Colored 3D Stacked Cards                          */}
-          {/* ========================================================================= */}
-          <div className="lg:col-span-7 relative w-full h-[380px] sm:h-[440px] md:h-[500px] lg:h-[520px] flex items-center justify-center">
+          {/* RIGHT SIDE: Rich Solid Colored 3D Stacked Cards */}
+          <div className="col-span-7 relative w-full h-[520px] flex items-center justify-center">
             {PROJECTS_DATA.map((project, index) => (
               <div
                 key={project.id}
@@ -1066,12 +1062,11 @@ export default function Projects() {
                   cardsRef.current[index] = el;
                 }}
                 onClick={() => handleOpenDetails(project)}
-                className="absolute inset-0 w-full h-full rounded-[38px] md:rounded-[48px] p-6 sm:p-8 md:p-10 flex items-center justify-center overflow-hidden border border-black/10 [will-change:transform,opacity]"
+                className="absolute inset-0 w-full h-full rounded-[48px] p-10 flex items-center justify-center overflow-hidden border border-black/10 [will-change:transform,opacity]"
                 style={{
                   backgroundColor: project.bgTint,
                 }}
               >
-                {/* Floating Expand Icon */}
                 <div className="absolute top-6 right-6 z-30 w-10 h-10 rounded-2xl bg-white border border-black/10 shadow-md flex items-center justify-center text-black transition-transform duration-300 hover:scale-110">
                   <ExternalLink size={16} />
                 </div>
@@ -1085,6 +1080,114 @@ export default function Projects() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Mobile / Tablet Fluid Project Stream (< 1024px) */}
+      <div className="lg:hidden block w-full max-w-2xl mx-auto py-12 px-4 sm:px-6 space-y-12">
+        <div className="text-center mb-6">
+          <span
+            className="px-3 py-1 rounded-full bg-neutral-900 text-white text-[11px] font-bold tracking-widest uppercase shadow-sm"
+            style={{ fontFamily: "'Inter', sans-serif" }}
+          >
+            Projects Showcase
+          </span>
+          <h2
+            className="mt-3 text-3xl font-bold text-neutral-900"
+            style={{ fontFamily: "'Manrope', sans-serif" }}
+          >
+            Featured Works
+          </h2>
+        </div>
+
+        {PROJECTS_DATA.map((project, idx) => (
+          <div
+            key={project.id}
+            className="bg-white rounded-3xl p-5 sm:p-7 border border-black/10 shadow-md space-y-5"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between">
+              <span className="px-2.5 py-0.5 rounded-full bg-neutral-900 text-white text-[10px] font-bold tracking-wider uppercase">
+                0{idx + 1} / 0{PROJECTS_DATA.length}
+              </span>
+              <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">
+                {project.category}
+              </span>
+            </div>
+
+            {/* Title */}
+            <h3
+              className="font-bold text-neutral-900 text-xl sm:text-2xl leading-snug"
+              style={{ fontFamily: "'Manrope', sans-serif" }}
+            >
+              {project.title}
+            </h3>
+
+            {/* Interactive Sandbox Simulator Card */}
+            <div
+              className="w-full rounded-2xl p-3 sm:p-5 flex items-center justify-center overflow-hidden border border-black/10"
+              style={{ backgroundColor: project.bgTint }}
+            >
+              {project.previewType === 'coding-platform' && <CodingPlatformSandbox />}
+              {project.previewType === 'gesture-meme' && <GestureMemeSandbox />}
+              {project.previewType === 'smart-recovery' && <SmartRecoverySandbox />}
+              {project.previewType === 'financial-shocks' && <FinancialShocksSandbox />}
+              {project.previewType === 'iot-security' && <IotSecuritySandbox />}
+            </div>
+
+            {/* Description */}
+            <p
+              className="text-xs sm:text-sm leading-relaxed text-neutral-600 font-normal"
+              style={{ fontFamily: "'Inter', sans-serif" }}
+            >
+              {project.description}
+            </p>
+
+            {/* Key Features */}
+            <div className="space-y-1.5 text-xs text-neutral-700">
+              {project.keyFeatures.slice(0, 2).map((feat, i) => (
+                <div key={i} className="flex items-start gap-2">
+                  <CheckCircle2 size={14} className="text-neutral-900 shrink-0 mt-0.5" />
+                  <span>{feat}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Tech Stack Pills */}
+            <div className="flex flex-wrap gap-1.5">
+              {project.technologies.map((tech, i) => (
+                <span
+                  key={i}
+                  className="px-2 py-0.5 rounded-lg bg-neutral-100 border border-black/5 text-[10.5px] font-medium text-neutral-800"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => handleOpenDetails(project)}
+                className="flex-1 flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-neutral-900 text-white text-xs font-semibold shadow-sm hover:bg-black transition-all cursor-pointer"
+              >
+                <Info size={14} />
+                <span>Case Study</span>
+              </button>
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-neutral-100 border border-black/10 text-neutral-900 text-xs font-semibold hover:bg-neutral-200 transition-all text-decoration-none cursor-pointer"
+              >
+                <Github size={14} />
+                <span>Code</span>
+                <ExternalLink size={12} className="opacity-60" />
+              </a>
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* ========================================================================= */}
