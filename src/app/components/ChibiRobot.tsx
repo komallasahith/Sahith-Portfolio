@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { prefersReducedMotion } from '../utils/motion';
 
 export default function ChibiRobot({ className = '' }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,6 +22,7 @@ export default function ChibiRobot({ className = '' }: { className?: string }) {
 
   // Smooth cursor tracking across window with IntersectionObserver and lazy RAF
   useEffect(() => {
+    if (prefersReducedMotion()) return;
     let targetX = 0;
     let targetY = 0;
     let currX = 0;
@@ -133,6 +135,12 @@ export default function ChibiRobot({ className = '' }: { className?: string }) {
     <div
       ref={containerRef}
       onClick={handleClick}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
       onMouseEnter={() => {
         setIsHovered(true);
         if (!speech) triggerSpeech("Hi there! 👋", 'happy');
@@ -174,12 +182,12 @@ export default function ChibiRobot({ className = '' }: { className?: string }) {
       </div>
 
       {/* Main Robot Structure with Sine Floating Animation */}
+      <div style={{ animation: 'chibi-float 4s ease-in-out infinite', transformStyle: 'preserve-3d' }}>
       <div
         className="relative flex flex-col items-center justify-center transition-transform duration-200"
         style={{
           transformStyle: 'preserve-3d',
           transform: `rotateY(var(--hr-y)) rotateX(var(--hr-x)) translateY(${isHovered ? '-6px' : '0px'})`,
-          animation: 'chibi-float 4s ease-in-out infinite',
         }}
       >
         {/* Antennas / Ear nodes */}
@@ -308,24 +316,29 @@ export default function ChibiRobot({ className = '' }: { className?: string }) {
         </div>
       </div>
 
+      </div>
+
       {/* Floating Ground Shadow with Breathing Synchrony */}
+      <div className="mt-5" style={{ transform: 'translateX(var(--shadow-x))' }}>
       <div
-        className="w-36 h-4 bg-black/15 rounded-full blur-md mt-5 transition-all duration-300"
+        className="w-36 h-4 bg-black/15 rounded-full blur-md transition-all duration-300"
         style={{
-          transform: `scale(${isHovered ? 0.85 : 1}) translateX(var(--shadow-x))`,
+          transform: `scale(${isHovered ? 0.85 : 1})`,
           opacity: 0.22,
           animation: 'chibi-shadow 4s ease-in-out infinite',
         }}
       />
 
+      </div>
+
       {/* Floating Animations CSS */}
       <style>{`
         @keyframes chibi-float {
           0%, 100% {
-            transform: translateY(0px) rotateY(var(--tw-rotate-y, 0deg));
+            transform: translateY(0px);
           }
           50% {
-            transform: translateY(-10px) rotateY(var(--tw-rotate-y, 0deg));
+            transform: translateY(-10px);
           }
         }
         @keyframes chibi-shadow {

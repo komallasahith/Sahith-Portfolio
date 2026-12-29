@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import gsap from 'gsap';
-import { Bot, X, Send, Sparkles } from 'lucide-react';
+import { Bot, X, Send } from 'lucide-react';
+import { prefersReducedMotion } from '../utils/motion';
 
 interface Message {
   id: number;
@@ -27,6 +28,11 @@ interface BotIntent {
 
 const BOT_INTENTS: BotIntent[] = [
   {
+    keywords: ['about me', 'about him', 'about sahith', 'who is sahith', 'introduce'],
+    response:
+      'Sahith Komalla is an AI & ML undergraduate at VJIT and a software developer who builds practical full-stack, AI and data-driven applications. Ask me about his projects, skills or education.',
+  },
+  {
     keywords: ['greeting', 'hi', 'hello', 'hey', 'yo', 'sup', 'good morning', 'good evening', 'good afternoon', 'namaste', 'howdy', 'hola'],
     response: "Hey there! 👋 I'm BBot, Sahith's AI assistant. You can chat with me naturally about anything—Sahith's projects, tech stack, education, internship experience, or even general programming and tech questions! How can I help you today?",
   },
@@ -46,7 +52,7 @@ const BOT_INTENTS: BotIntent[] = [
   {
     keywords: ['coding', 'leetcode', 'practice platform', 'college coding'],
     response:
-      'The College Coding Practice Platform is a full-stack web application built with React, Node.js, Express, and PostgreSQL/Supabase. It features curated problem sets categorized by difficulty, a multi-language code runner with syntax highlighting, customizable test-case execution, and an architecture ready for background queues (Redis/BullMQ).',
+      'The College Coding Practice Platform is a full-stack web application being built with React, Node.js, Express, and PostgreSQL/Supabase. It is designed around curated problem sets categorized by difficulty, a multi-language code runner with syntax highlighting, customizable test-case execution, and an architecture ready for background queues (Redis/BullMQ).',
   },
   {
     keywords: ['gesture', 'gesturememe', 'meme', 'mediapipe', 'vision', 'webcam', 'expression', 'blendshape'],
@@ -56,7 +62,7 @@ const BOT_INTENTS: BotIntent[] = [
   {
     keywords: ['smartrecovery', 'razorpay', 'recovery', 'payment', 'degradation', 'groq', 'agent', 'fintech'],
     response:
-      'SmartRecovery is an intelligent payment recovery agent developed for the Razorpay internship application. It analyzes transaction history to detect degradation trends (>20% failure threshold), leverages Groq LLMs to diagnose root causes (bank timeouts, card expiry, network drops), and autonomously triggers multi-tier recovery actions (switch payment method with 65% success rate, smart retry).',
+      'SmartRecovery is an intelligent payment recovery agent built around Razorpay-style payment flows. It analyzes transaction history to detect degradation trends (>20% failure threshold), leverages Groq LLMs to diagnose root causes (bank timeouts, card expiry, network drops), and autonomously triggers multi-tier recovery actions (switch payment method with 65% success rate, smart retry).',
   },
   {
     keywords: ['financial', 'market', 'shock', 'stocks', 'risk', 'propagation', 'volatility'],
@@ -76,7 +82,7 @@ const BOT_INTENTS: BotIntent[] = [
   {
     keywords: ['experience', 'journey', 'hackathon', 'hackathons', 'participate', 'sih', 'smart india'],
     response:
-      'Sahith’s journey includes:\n• 🏢 Web Development Intern at InAmigos Foundation (29 Aug 2026 – 11 Sep 2026)\n• 🏆 Smart India Hackathon & 24-Hour Hackathon participant collaborating on prototype solutions\n• 🎓 B.Tech CSE (AI & ML) at VJIT maintaining an 8.98/10 CGPA\n• 🚀 5+ End-to-end practical projects across Full-Stack, Computer Vision, FinTech AI, and IoT.',
+      'Sahith’s journey includes:\n• 🏢 Web Development Intern at InAmigos Foundation (29 Aug 2026 – 11 Sep 2026)\n• 🏆 Smart India Hackathon & 24-Hour Hackathon participant collaborating on prototype solutions\n• 🎓 B.Tech CSE (AI & ML) at VJIT maintaining an 8.98/10 CGPA\n• 🚀 5 practical projects across Full-Stack, Computer Vision, FinTech AI, and IoT.',
   },
   {
     keywords: ['skill', 'skills', 'stack', 'tech', 'technology', 'technologies', 'tools', 'languages', 'python', 'java', 'react', 'node', 'sql', 'javascript', 'c'],
@@ -153,11 +159,11 @@ export default function BBot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages, isTyping]);
 
   useEffect(() => {
-    if (buttonRef.current) {
+    if (buttonRef.current && !prefersReducedMotion()) {
       gsap.to(buttonRef.current, {
         y: -8,
         duration: 2.2,
@@ -178,36 +184,41 @@ export default function BBot() {
     }
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setIsOpen(false);
+      buttonRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   const handleToggle = () => {
     setIsOpen(prev => !prev);
   };
 
   // Intelligent Conversational Response Generator
   const getBotResponse = (userInput: string): string => {
-    const clean = userInput.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').trim();
-    const words = clean.split(/\s+/).filter(Boolean);
+    const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const clean = normalize(userInput);
+    const words = clean.split(' ').filter(Boolean);
 
     if (words.length === 0) {
       return "I'm listening! Feel free to ask me anything about Sahith's projects, skills, or experience.";
     }
 
-    // 1. Check for keyword matches across intents
+    // 1. Match whole words and phrases only; longer phrases count for more
     let bestMatch: BotIntent | null = null;
     let maxScore = 0;
 
     for (const intent of BOT_INTENTS) {
       let score = 0;
       for (const keyword of intent.keywords) {
-        if (clean === keyword) {
-          score += 10;
-        } else if (clean.includes(keyword)) {
-          score += 4;
-        } else {
-          for (const word of words) {
-            if (word.length >= 3 && keyword.includes(word)) {
-              score += 1.5;
-            }
-          }
+        const phrase = normalize(keyword);
+        if (` ${clean} `.includes(` ${phrase} `)) {
+          score += 4 * phrase.split(' ').length;
         }
       }
       if (score > maxScore) {
@@ -216,7 +227,7 @@ export default function BBot() {
       }
     }
 
-    if (bestMatch && maxScore >= 3) {
+    if (bestMatch && maxScore >= 4) {
       return bestMatch.response;
     }
 
@@ -277,7 +288,7 @@ export default function BBot() {
             background: 'rgba(255, 255, 255, 0.75)',
             border: '1.5px solid rgba(255, 255, 255, 0.65)',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.8)',
-            zIndex: 99998,
+            zIndex: 9997,
           }}
         >
           {/* Frosted Glass Header */}
@@ -334,7 +345,8 @@ export default function BBot() {
 
           {/* Messages Area (Frosted Glass Canvas) */}
           <div
-            className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5"
+            data-lenis-prevent
+            className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-3.5"
             style={{
               background: 'linear-gradient(180deg, rgba(245, 245, 240, 0.45) 0%, rgba(235, 235, 230, 0.6) 100%)',
             }}
@@ -492,12 +504,12 @@ export default function BBot() {
         ref={buttonRef}
         onClick={handleToggle}
         aria-label="Toggle BBot assistant chat"
-        className="fixed bottom-6 right-4 sm:right-6 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer overflow-hidden group shadow-2xl"
+        className="fixed bottom-6 right-4 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer overflow-hidden group shadow-2xl"
         style={{
           background: 'linear-gradient(135deg, #1f2937 0%, #0f172a 100%)',
           border: '1.5px solid rgba(255, 255, 255, 0.25)',
           boxShadow: '0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25)',
-          zIndex: 99999,
+          zIndex: 9997,
         }}
       >
         {isOpen ? (

@@ -5,6 +5,7 @@ import { ArrowRight, Sparkles, Code, Brain, FileText } from 'lucide-react';
 import SpecularButton from './SpecularButton';
 import ChibiRobot from './ChibiRobot';
 import { scrollToSection } from '../utils/lenis';
+import { prefersReducedMotion } from '../utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,7 @@ export default function Hero({ isLoaded = true }: HeroProps) {
 
   // Optimized Mouse Move with IntersectionObserver (Zero overhead when scrolled past Hero)
   useEffect(() => {
+    if (prefersReducedMotion()) return;
     let mouseX = 0;
     let mouseY = 0;
     let currentX = 0;
@@ -162,7 +164,7 @@ export default function Hero({ isLoaded = true }: HeroProps) {
       }
 
       // Parallax on scroll
-      if (headingRef.current) {
+      if (headingRef.current && !prefersReducedMotion()) {
         gsap.to(headingRef.current, {
           y: -80,
           opacity: 0.3,
@@ -194,7 +196,7 @@ export default function Hero({ isLoaded = true }: HeroProps) {
 
   const handleProjectClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    scrollToSection('#projects', -80);
+    scrollToSection('#projects', 0);
   };
 
   return (
@@ -287,7 +289,7 @@ export default function Hero({ isLoaded = true }: HeroProps) {
             {/* Highlights */}
             <div ref={highlightsRef} className="flex flex-wrap gap-4 sm:gap-5 mb-9">
               {[
-                { icon: Code, label: '5+ Practical Projects', isProjects: true },
+                { icon: Code, label: '5 Practical Projects', isProjects: true },
                 { icon: Brain, label: 'AI/ML & IoT Systems', isProjects: false },
                 { icon: Sparkles, label: 'Full-Stack Developer', isProjects: false },
               ].map((item, i) => {
@@ -337,7 +339,7 @@ export default function Hero({ isLoaded = true }: HeroProps) {
                 followMouse
                 proximity={280}
                 autoAnimate={false}
-                onClick={() => scrollToSection('#projects', -80)}
+                onClick={() => scrollToSection('#projects', 0)}
               >
                 <span>View Projects</span>
                 <ArrowRight size={18} />
@@ -360,7 +362,7 @@ export default function Hero({ isLoaded = true }: HeroProps) {
                 followMouse
                 proximity={280}
                 autoAnimate={false}
-                onClick={() => scrollToSection('#contact', -80)}
+                onClick={() => scrollToSection('#contact', 0)}
               >
                 <span>Get in Touch</span>
               </SpecularButton>

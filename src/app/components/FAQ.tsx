@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Plus, Minus } from 'lucide-react';
 import SpecularButton from './SpecularButton';
+import { scrollToSection } from '../utils/lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -130,7 +131,7 @@ export default function FAQ() {
               fontFamily: "'Inter', sans-serif",
               fontSize: '0.75rem',
               letterSpacing: '0.15em',
-              color: '#888',
+              color: '#6b6b6b',
               textTransform: 'uppercase',
             }}
           >
@@ -163,6 +164,7 @@ export default function FAQ() {
               {/* Question Button */}
               <button
                 type="button"
+                id={`faq-question-${index}`}
                 onClick={() => handleToggle(index)}
                 aria-expanded={openIndex === index}
                 aria-controls={`faq-answer-${index}`}
@@ -195,6 +197,7 @@ export default function FAQ() {
                 className="overflow-hidden transition-all duration-300 ease-in-out"
                 style={{
                   maxHeight: openIndex === index ? '500px' : '0',
+                  visibility: openIndex === index ? 'visible' : 'hidden',
                 }}
               >
                 <div
@@ -242,7 +245,7 @@ export default function FAQ() {
             followMouse
             proximity={280}
             autoAnimate={false}
-            onClick={() => scrollToSection('#contact', -80)}
+            onClick={() => scrollToSection('#contact', 0)}
           >
             <span>Get in Touch</span>
           </SpecularButton>

@@ -2,10 +2,10 @@
   "name": "sahith-portfolio",
   "private": true,
   "version": "1.0.0",
-
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "typecheck": "tsc",
+    "build": "tsc && vite build",
     "dev": "vite"
   },
   "dependencies": {
@@ -18,9 +18,12 @@
     "react-icons": "^5.7.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.12",
+    "@tailwindcss/vite": "~4.1",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "4.7.0",
-    "tailwindcss": "4.1.12",
-    "vite": "6.3.5"
+    "tailwindcss": "~4.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
   }
 }

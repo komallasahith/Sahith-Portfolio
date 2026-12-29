@@ -17,7 +17,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,6 +27,14 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Close the mobile menu if the window grows to desktop width
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const close = () => desktop.matches && setIsMobileMenuOpen(false);
+    desktop.addEventListener('change', close);
+    return () => desktop.removeEventListener('change', close);
   }, []);
 
   useEffect(() => {
@@ -140,7 +148,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2.5 sm:gap-3">
               {/* Logo Icon */}
               <div
-                className={`rounded-full bg-black flex items-center justify-center group-hover:scale-105 transition-all duration-300 ${
+                className={`shrink-0 rounded-full bg-black flex items-center justify-center group-hover:scale-105 transition-all duration-300 ${
                   isScrolled ? 'w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10' : 'w-10 h-10 md:w-12 md:h-12'
                 }`}
                 style={{
@@ -161,7 +169,7 @@ export default function Navbar() {
                 </span>
               </div>
               {/* Logo Text */}
-              <div>
+              <div className="whitespace-nowrap">
                 <div
                   className="transition-all duration-300"
                   style={{
@@ -176,7 +184,7 @@ export default function Navbar() {
                   Sahith
                 </div>
                 <div
-                  className="transition-all duration-300"
+                  className="transition-all duration-300 lg:hidden xl:block"
                   style={{
                     fontFamily: "'Inter', sans-serif",
                     fontSize: isScrolled ? '0.6rem' : '0.65rem',
@@ -192,7 +200,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-5 lg:gap-7">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-7 whitespace-nowrap">
             {NAV_LINKS.map((link, index) => (
               <a
                 key={index}
@@ -258,7 +266,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(true)}
-            className="md:hidden p-2 hover:bg-black/5 rounded-full transition-colors cursor-pointer"
+            className="lg:hidden p-2 hover:bg-black/5 rounded-full transition-colors cursor-pointer"
             aria-label="Open navigation menu"
             aria-expanded={isMobileMenuOpen}
           >
@@ -272,14 +280,15 @@ export default function Navbar() {
         <>
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-black/50 z-[9998] md:hidden"
+            className="fixed inset-0 bg-black/50 z-[9998] lg:hidden"
             onClick={closeMobileMenu}
           />
 
           {/* Menu Panel */}
           <div
             ref={mobileMenuRef}
-            className="fixed top-0 right-0 bottom-0 w-[80vw] max-w-sm bg-white z-[9999] md:hidden"
+            className="fixed top-0 right-0 bottom-0 w-[80vw] max-w-sm bg-white z-[9999] lg:hidden overflow-y-auto overscroll-contain"
+            data-lenis-prevent
             style={{
               boxShadow: '-4px 0 20px rgba(0, 0, 0, 0.1)',
             }}
@@ -320,7 +329,7 @@ export default function Navbar() {
                 <a
                   href="/resume.pdf"
                   download="Sahith_Komalla_Resume.pdf"
-                  className="mobile-link flex items-center justify-center gap-2 w-full px-6 py-3 bg-neutral-100 border border-black/10 text-neutral-900 rounded-full text-center hover:bg-neutral-200 transition-all mt-4"
+                  className="mobile-link flex items-center justify-center gap-2 w-full px-6 py-3 bg-neutral-100 border border-black/10 text-neutral-900 rounded-full text-center hover:bg-neutral-200 transition-colors mt-4"
                   style={{
                     fontFamily: "'Manrope', sans-serif",
                     fontSize: '0.95rem',
@@ -336,7 +345,7 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={(e) => handleLinkClick(e, '#contact')}
-                  className="mobile-link block w-full px-6 py-3.5 bg-black text-white rounded-full text-center hover:bg-neutral-800 transition-all mt-2"
+                  className="mobile-link block w-full px-6 py-3.5 bg-black text-white rounded-full text-center hover:bg-neutral-800 transition-colors mt-2"
                   style={{
                     fontFamily: "'Manrope', sans-serif",
                     fontSize: '1rem',

@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { prefersReducedMotion } from './motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 let lenisInstance: Lenis | null = null;
@@ -26,7 +27,7 @@ export const scrollToSection = (target: string | HTMLElement, offset = 0) => {
     lenisInstance.scrollTo(el, { offset, duration: 1.1, lock: false });
   } else {
     const top = el.getBoundingClientRect().top + window.pageYOffset + offset;
-    window.scrollTo({ top, behavior: 'smooth' });
+    window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 };
 

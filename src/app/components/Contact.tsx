@@ -56,7 +56,7 @@ export default function Contact() {
     <footer
       ref={sectionRef}
       id="contact"
-      className="relative w-full py-16 md:py-24 px-6 md:px-12 scroll-mt-0"
+      className="relative w-full pt-16 pb-28 md:py-24 px-6 md:px-12 scroll-mt-0"
       style={{ background: '#f5f5f0' }}
     >
       <div className="max-w-7xl mx-auto">
@@ -192,7 +192,7 @@ export default function Contact() {
           style={{
             fontFamily: "'Inter', sans-serif",
             fontSize: '0.85rem',
-            color: '#777777',
+            color: '#666666',
           }}
         >
           <p>&copy; {new Date().getFullYear()} Sahith Komalla. All rights reserved.</p>

@@ -35,7 +35,7 @@ const CERTIFICATE_ITEMS: DepthCarouselItem[] = [
     alt: 'IoT Bootcamp Certificate',
     title: 'IoT Bootcamp Certificate',
     issuer: 'ABTechVille / VJIT',
-    date: 'Mar 25–26, 2026',
+    date: 'Nov 2025 – Mar 2026',
     description: 'Completed an IoT-focused bootcamp covering fundamental IoT concepts and implementation.',
   },
   {
@@ -97,7 +97,7 @@ export default function Certificates() {
               fontFamily: "'Inter', sans-serif",
               fontSize: '0.75rem',
               letterSpacing: '0.15em',
-              color: '#888',
+              color: '#6b6b6b',
               textTransform: 'uppercase',
             }}
           >

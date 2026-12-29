@@ -266,10 +266,12 @@ export const DepthCarousel = ({
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
       const cfg = cfgRef.current;
-      if (cfg.count < 2) return;
+      // Vertical wheel scrolls the page; only sideways gestures turn the carousel
+      if (cfg.count < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
+      e.stopPropagation();
       tweenRef.current?.kill();
-      const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const raw = e.deltaX;
       const delta = e.deltaMode === 1 ? raw * 24 : raw;
       const step = clamp(delta / (cfg.cardWidth * 0.9), -0.6, 0.6);
       posRef.current += step;
@@ -329,7 +331,9 @@ export const DepthCarousel = ({
     if (!drag.moved) return;
     const cfg = cfgRef.current;
     const stepPx = Math.max(cfg.cardWidth * 0.55 * scaleRef.current, 40);
-    const projected = posRef.current - (drag.v * 180) / stepPx;
+    // A pause before release means there is no momentum to carry
+    const velocity = performance.now() - drag.lastT > 80 ? 0 : drag.v;
+    const projected = posRef.current - (velocity * 180) / stepPx;
     setFocus(Math.round(projected), true);
   }, [setFocus]);
 
@@ -461,7 +465,7 @@ export const DepthCarousel = ({
                       </span>
                     )}
                     {item.date && (
-                      <span className="text-[10px] sm:text-[11px] text-neutral-400">
+                      <span className="text-[10px] sm:text-[11px] text-neutral-500">
                         {item.date}
                       </span>
                     )}

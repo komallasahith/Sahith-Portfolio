@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion } from '../utils/motion';
 import { Info, ExternalLink, Github, X, Code2, Database, Cpu, TrendingUp, CheckCircle2, Clock, Sparkles, Camera, BrainCircuit } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
+
+function SimulatedNote({ className = '' }: { className?: string }) {
+  return (
+    <span className={`px-2.5 py-0.5 rounded-full bg-white/90 border border-black/10 text-[10px] font-semibold text-neutral-600 ${className}`}>
+      Simulated demo · sample data
+    </span>
+  );
+}
 
 interface ProjectData {
   id: string;
@@ -37,7 +46,7 @@ const PROJECTS_DATA: ProjectData[] = [
     problem:
       'Students in college environments often lack a centralized, accessible coding platform tailored to their curriculum problems with instant test-case verification and submission history.',
     solution:
-      'Engineered a complete full-stack web application with React, Express, PostgreSQL, and Supabase auth. Built problem management, customizable test-case execution models, and prepared queue infrastructure for scalable code execution.',
+      'Building a full-stack web application with React, Express, PostgreSQL, and Supabase auth, covering problem management and customizable test-case execution models. Queue-based, sandboxed code execution is planned.',
     keyFeatures: [
       'Problem directory categorized by difficulty (Easy, Medium, Hard)',
       'Multi-language code submission interface with syntax highlighting',
@@ -202,11 +211,11 @@ function CodingPlatformSandbox() {
           <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
         </div>
         <div
-          className="px-3 py-0.5 bg-white rounded-full text-[11px] font-medium text-neutral-700 border border-black/10 flex items-center gap-1.5 shadow-sm"
+          className="px-3 py-0.5 bg-white rounded-full text-[11px] font-medium text-neutral-700 border border-black/10 hidden sm:flex items-center gap-1.5 shadow-sm min-w-0 mx-2"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
           <Code2 size={12} className="text-amber-600" />
-          <span>leetcode-clone.local / 01-two-sum</span>
+          <span className="truncate">leetcode-clone.local / 01-two-sum</span>
         </div>
         <div className="flex items-center gap-1">
           {(['javascript', 'python', 'java'] as const).map(l => (
@@ -233,7 +242,7 @@ function CodingPlatformSandbox() {
             <span>solution.{lang === 'javascript' ? 'js' : lang === 'python' ? 'py' : 'java'}</span>
             <span className="text-emerald-400 font-mono">UTF-8</span>
           </div>
-          <pre className="text-[10px] sm:text-[10.5px] text-emerald-300 font-mono leading-tight bg-black/40 p-2.5 rounded-xl border border-neutral-800 overflow-x-auto min-h-[110px]">
+          <pre className="text-[10px] sm:text-[10.5px] text-emerald-300 font-mono leading-tight whitespace-pre-wrap break-words bg-black/40 p-2.5 rounded-xl border border-neutral-800 overflow-x-auto min-h-[110px]">
             <code>{codeSnippets[lang]}</code>
           </pre>
         </div>
@@ -805,11 +814,11 @@ export default function Projects() {
       if (!card) return;
       const diff = index - continuousIndex;
       // Distance between cards
-      const translateY = diff * 520;
-      const scale = Math.max(0.75, 1 - Math.abs(diff) * 0.15);
+      const translateY = diff * (card.offsetHeight + 20);
+      const scale = prefersReducedMotion() ? 1 : Math.max(0.75, 1 - Math.abs(diff) * 0.15);
       // Clean, fast fade out so past/future cards NEVER visually overlap the active card
-      const opacity = Math.max(0, 1 - Math.abs(diff) * 1.7);
-      const rotateX = diff * -6;
+      const opacity = Math.max(0, Math.min(1, (1 - Math.abs(diff)) * 1.25));
+      const rotateX = prefersReducedMotion() ? 0 : diff * -6;
       const zIndex = 30 - Math.round(Math.abs(diff) * 10);
       const isInteractive = Math.abs(diff) < 0.3;
 
@@ -872,7 +881,7 @@ export default function Projects() {
     setSelectedProject(null);
     document.body.style.overflow = '';
     if (lastActiveElementRef.current) {
-      lastActiveElementRef.current.focus();
+      lastActiveElementRef.current.focus({ preventScroll: true });
     }
   }, []);
 
@@ -893,7 +902,10 @@ export default function Projects() {
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
 
-        if (e.shiftKey) {
+        if (!modalContentRef.current.contains(document.activeElement)) {
+          firstElement?.focus();
+          e.preventDefault();
+        } else if (e.shiftKey) {
           if (document.activeElement === firstElement) {
             lastElement?.focus();
             e.preventDefault();
@@ -906,6 +918,9 @@ export default function Projects() {
         }
       }
     };
+
+    // Move focus into the dialog
+    modalContentRef.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -924,7 +939,7 @@ export default function Projects() {
       {/* Desktop Pinned Showcase Viewport (>= 1024px) */}
       <div
         ref={stickyRef}
-        className="hidden lg:flex w-full h-screen items-center justify-center overflow-hidden px-6 md:px-12 lg:px-20"
+        className="hidden lg:flex w-full h-screen items-center justify-center overflow-hidden pt-20 px-6 md:px-12 lg:px-20"
         style={{
           perspective: '1200px',
         }}
@@ -1010,7 +1025,7 @@ export default function Projects() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 whitespace-nowrap">
               <button
                 type="button"
                 onClick={() => handleOpenDetails(currentProject)}
@@ -1054,7 +1069,7 @@ export default function Projects() {
           </div>
 
           {/* RIGHT SIDE: Rich Solid Colored 3D Stacked Cards */}
-          <div className="col-span-7 relative w-full h-[520px] flex items-center justify-center">
+          <div className="col-span-7 relative w-full h-[min(520px,calc(100vh-120px))] flex items-center justify-center">
             {PROJECTS_DATA.map((project, index) => (
               <div
                 key={project.id}
@@ -1076,6 +1091,7 @@ export default function Projects() {
                 {project.previewType === 'smart-recovery' && <SmartRecoverySandbox />}
                 {project.previewType === 'financial-shocks' && <FinancialShocksSandbox />}
                 {project.previewType === 'iot-security' && <IotSecuritySandbox />}
+                <SimulatedNote className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap" />
               </div>
             ))}
           </div>
@@ -1132,6 +1148,10 @@ export default function Projects() {
               {project.previewType === 'smart-recovery' && <SmartRecoverySandbox />}
               {project.previewType === 'financial-shocks' && <FinancialShocksSandbox />}
               {project.previewType === 'iot-security' && <IotSecuritySandbox />}
+            </div>
+
+            <div className="!mt-2 text-center">
+              <SimulatedNote />
             </div>
 
             {/* Description */}
@@ -1248,7 +1268,7 @@ export default function Projects() {
             {/* Overview */}
             <div className="space-y-6 text-neutral-700 text-sm sm:text-base leading-relaxed">
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">
                   Overview
                 </h4>
                 <p>{selectedProject.description}</p>
@@ -1268,7 +1288,7 @@ export default function Projects() {
 
               {/* Key Features */}
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">
                   Key Implemented Features
                 </h4>
                 <ul className="space-y-2">
@@ -1284,7 +1304,7 @@ export default function Projects() {
               {/* Planned Features if any */}
               {selectedProject.plannedFeatures && selectedProject.plannedFeatures.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">
                     Planned Architecture & Upgrades
                   </h4>
                   <ul className="space-y-2">
@@ -1300,7 +1320,7 @@ export default function Projects() {
 
               {/* Technologies */}
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">
                   Technologies Used
                 </h4>
                 <div className="flex flex-wrap gap-2">

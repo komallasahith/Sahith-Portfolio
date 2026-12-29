@@ -15,6 +15,7 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import BBot from './components/Bbot';
 import { setLenisInstance } from './utils/lenis';
+import { prefersReducedMotion } from './utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,6 +24,14 @@ export default function App() {
   const [isLoaded, setIsLoaded] = useState(true);
 
   useEffect(() => {
+    // Reduced motion: keep native scrolling and finish entrance animations at once
+    if (prefersReducedMotion()) {
+      gsap.globalTimeline.timeScale(100);
+      return () => {
+        gsap.globalTimeline.timeScale(1);
+      };
+    }
+
     // Initialize Lenis buttery smooth scroll
     const lenis = new Lenis({
       duration: 1.2,

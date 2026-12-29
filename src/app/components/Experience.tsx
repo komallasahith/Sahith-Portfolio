@@ -155,7 +155,7 @@ export default function Experience() {
               fontFamily: "'Inter', sans-serif",
               fontSize: '0.75rem',
               letterSpacing: '0.15em',
-              color: '#888',
+              color: '#6b6b6b',
               textTransform: 'uppercase',
             }}
           >
