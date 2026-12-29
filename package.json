@@ -6,7 +6,8 @@
   "scripts": {
     "typecheck": "tsc",
     "build": "tsc && vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "dependencies": {
     "gsap": "^3.15.0",

@@ -159,7 +159,7 @@ export default function BBot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    messagesEndRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
   }, [messages, isTyping]);
 
   useEffect(() => {
@@ -175,7 +175,7 @@ export default function BBot() {
   }, []);
 
   useEffect(() => {
-    if (isOpen && chatRef.current) {
+    if (isOpen && chatRef.current && !prefersReducedMotion()) {
       gsap.fromTo(
         chatRef.current,
         { scale: 0.85, opacity: 0, y: 20, transformOrigin: 'bottom right' },
@@ -185,11 +185,32 @@ export default function BBot() {
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !chatRef.current) return;
+    const chat = chatRef.current;
+    chat.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      setIsOpen(false);
-      buttonRef.current?.focus({ preventScroll: true });
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        buttonRef.current?.focus({ preventScroll: true });
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const focusable = chat.querySelectorAll<HTMLElement>(
+        'button, input, a[href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!chat.contains(document.activeElement)) {
+        first.focus();
+        e.preventDefault();
+      } else if (e.shiftKey && document.activeElement === first) {
+        last.focus();
+        e.preventDefault();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        first.focus();
+        e.preventDefault();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -280,6 +301,7 @@ export default function BBot() {
         <div
           ref={chatRef}
           role="dialog"
+          aria-modal="true"
           aria-label="BBot Assistant Chat"
           className="fixed bottom-24 md:bottom-28 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[410px] rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] flex flex-col overflow-hidden backdrop-blur-2xl transition-all"
           style={{
@@ -288,7 +310,7 @@ export default function BBot() {
             background: 'rgba(255, 255, 255, 0.75)',
             border: '1.5px solid rgba(255, 255, 255, 0.65)',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.8)',
-            zIndex: 9997,
+            zIndex: 10000,
           }}
         >
           {/* Frosted Glass Header */}
@@ -509,7 +531,7 @@ export default function BBot() {
           background: 'linear-gradient(135deg, #1f2937 0%, #0f172a 100%)',
           border: '1.5px solid rgba(255, 255, 255, 0.25)',
           boxShadow: '0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25)',
-          zIndex: 9997,
+          zIndex: 10000,
         }}
       >
         {isOpen ? (

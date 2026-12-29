@@ -15,17 +15,20 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import BBot from './components/Bbot';
 import { setLenisInstance } from './utils/lenis';
-import { prefersReducedMotion } from './utils/motion';
+import { prefersReducedMotion, onReducedMotionChange } from './utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const [isLoaded, setIsLoaded] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
+
+  useEffect(() => onReducedMotionChange(setReducedMotion), []);
 
   useEffect(() => {
     // Reduced motion: keep native scrolling and finish entrance animations at once
-    if (prefersReducedMotion()) {
+    if (reducedMotion) {
       gsap.globalTimeline.timeScale(100);
       return () => {
         gsap.globalTimeline.timeScale(1);
@@ -60,7 +63,7 @@ export default function App() {
       setLenisInstance(null);
       lenis.destroy();
     };
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <div
